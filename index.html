@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="diary-token" content="__CSRF_TOKEN__">
+  <title>Дневник ЖКТ</title>
+  <link rel="icon" href="./icon.ico">
+  <link rel="stylesheet" href="./style.css">
+<meta name="theme-color" content="#167d75"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Дневник ЖКТ"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png">  <script type="module" crossorigin src="./assets/index-Blvbbyod.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
+  <link rel="modulepreload" crossorigin href="./assets/dist-Df2lF_67.js">
+  <link rel="modulepreload" crossorigin href="./assets/definitions-DlpntO5o.js">
+  <link rel="modulepreload" crossorigin href="./assets/typeof-B5XbjTb1.js">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">≈</span><div><strong>Дневник ЖКТ</strong><span>Наблюдения день за днём</span></div></div><div class="local-note">Хранится на этом устройстве</div></header>
+  <main><aside id="web-install" class="web-install"><details><summary>Дневник на экране iPhone</summary><p>Откройте эту ссылку в Safari. Нажмите «Поделиться» → «На экран Домой» → «Добавить». Затем открывайте дневник по иконке.</p><p>Записи хранятся на этом устройстве. Периодически сохраняйте JSON в разделе «Перенос данных». Очистка данных сайта удаляет записи. Перед первым заполнением лучше добавить иконку и открыть дневник через неё.</p></details><p id="offline-status" role="status">Подготавливаем работу без интернета…</p></aside>
+    <nav class="tabs" aria-label="Разделы дневника">
+      <button type="button" class="tab active" data-tab="entry" aria-pressed="true">Запись за день</button>
+      <button type="button" class="tab" data-tab="history" aria-pressed="false">История</button>
+      <button type="button" class="tab" data-tab="stats" aria-pressed="false">Статистика и выгрузка</button>
+      <button type="button" class="tab" data-tab="transfer" aria-pressed="false">Перенос данных</button>
+    </nav>
+    <div id="global-error" class="error" role="alert" hidden></div>
+    <section id="entry-panel" class="panel">
+      <div class="section-heading"><div><span class="eyebrow">ЕЖЕДНЕВНАЯ ЗАПИСЬ</span><h1>Как прошёл день?</h1><p>Та же простая форма. Одна запись на каждую дату.</p></div><div class="date-navigation"><button type="button" class="icon-button" id="prev-day" aria-label="Предыдущий день">‹</button><label>День наблюдения<input type="date" id="entry-date" required min="1900-01-01" max="2200-12-31"></label><button type="button" class="icon-button" id="next-day" aria-label="Следующий день">›</button><button type="button" class="button subtle" id="today">Сегодня</button></div></div>
+      <details class="entry-example"><summary>Пример заполнения</summary><div class="example-content"><p class="example-intro">Вымышленный пример оформления, а не рекомендация по питанию. Достаточно примерного времени и обычных названий блюд.</p><h2>Что ел и пил</h2><div class="example-meals"><p><strong>08:30</strong> — Рисовая каша. Чай.</p><p><strong>14:00</strong> — Картофель и запечённая рыба. Вода.</p><p><strong>19:00</strong> — Овощной суп. Хлеб.</p></div><dl class="example-values"><div><dt>Стул</dt><dd>Нормальный, оформленный</dd></div><div><dt>Боль (0–10)</dt><dd>1</dd></div><div><dt>Бурление и газы</dt><dd>Слабые</dd></div><div><dt>Сон прошлой ночью</dt><dd>Хороший</dd></div></dl><h2>Дополнительно</h2><p>Около 17:00 был небольшой дискомфорт, к вечеру прошёл.</p><p class="example-tip">Укажите свои наблюдения. Галочки отмечайте только тогда, когда соответствующее событие было.</p></div></details>
+      <form id="entry-form" class="entry-card">
+        <label class="field full">Что ел и пил <span class="hint">С примерным временем</span><textarea id="food" rows="4" maxlength="20000" placeholder="09:00 — завтрак, 13:00 — обед…"></textarea></label>
+        <div class="form-grid">
+          <label class="field">Стул<select id="stool"><option value="">Не заполнено</option></select></label>
+          <label class="field">Боль (0–10)<select id="pain"><option value="">Не заполнено</option></select></label>
+          <label class="field">Бурление и газы<select id="gas"><option value="">Не заполнено</option></select></label>
+          <label class="field">Сон прошлой ночью<select id="sleep"><option value="">Не заполнено</option></select></label>
+        </div>
+        <label class="check-field"><input type="checkbox" id="exercise"> Физическая нагрузка за 3 часа до сна</label>
+        <label class="check-field"><input type="checkbox" id="incomplete"> Было чувство неполного опорожнения</label>
+        <label class="field full">Дополнительно<textarea id="notes" rows="3" maxlength="20000" placeholder="Лекарства, физическая нагрузка, стресс, облегчение после дефекации…"></textarea></label>
+        <div class="form-footer"><div class="save-group"><button class="button primary" id="save" type="submit">Сохранить день</button><span id="save-status" class="status" aria-live="polite">Загрузка…</span></div><button class="button danger-link" type="button" id="delete-entry" hidden>Удалить запись</button></div>
+      </form>
+      <p class="footnote">Пустое поле означает «не заполнено». Оценка боли 0 и отсутствие стула — отдельные ответы.</p>
+    </section>
+    <section id="history-panel" class="panel" hidden>
+      <div class="section-heading"><div><span class="eyebrow">ВАШИ НАБЛЮДЕНИЯ</span><h1>История по дням</h1><p>Выберите период. Нажмите на дату, чтобы открыть полную запись.</p></div></div>
+      <div id="history-filter" class="filter-bar"></div>
+      <div id="history-results" class="table-wrap"></div>
+    </section>
+    <section id="stats-panel" class="panel" hidden>
+      <div class="section-heading"><div><span class="eyebrow">ОБЗОР ПЕРИОДА</span><h1>Статистика и выгрузка</h1><p>Сравнивайте наблюдения по датам и сохраняйте отчёт для врача.</p></div><div class="report-export"><div class="export-actions"><button type="button" class="button" id="export-pdf" aria-describedby="export-scope">Скачать PDF</button><button type="button" class="button" id="export-docx" aria-describedby="export-scope">Скачать Word</button></div><p id="export-scope" class="export-scope" aria-live="polite"></p></div></div>
+      <div id="stats-filter" class="filter-bar"></div>
+      <div id="export-status" class="status" aria-live="polite"></div>
+      <div id="metrics" class="metrics"></div>
+      <details class="analysis-panel"><summary>Простой анализатор закономерностей</summary><div id="analysis" aria-live="polite"></div></details>
+      <h2>Общий обзор по дням</h2>
+      <p class="overview-legend"><span class="exercise-swatch"></span> Оранжевая полоса — нагрузка в этот день. Сон показан по дню начала ночи: ночь с 25 на 26 ноября — на 25 ноября.</p>
+      <div id="charts" class="charts"></div>
+      <p class="footnote">Пропуски не считаются нулём. Стул и сон показаны как категории, а не как числовые оценки. Совпадение по датам не доказывает причину симптомов.</p>
+      <details class="data-details"><summary>Все значения выбранного периода</summary><div id="stats-table" class="table-wrap"></div></details>
+    </section>
+    <section id="transfer-panel" class="panel" hidden>
+      <div class="section-heading"><div><span class="eyebrow">ВАШ ДНЕВНИК С ВАМИ</span><h1>Перенос данных</h1><p>Сохраните файл на одном устройстве и загрузите на другом. Регистрация и интернет не нужны.</p></div></div>
+      <div class="entry-card transfer-actions">
+        <div><h2>Сохранить весь дневник</h2><p>JSON содержит все записи, заметки и галочки. Фильтр дат здесь не применяется. Файл содержит личные данные и не защищён паролем.</p><button type="button" class="button primary" id="transfer-export">Сохранить данные в файл</button></div>
+        <div><h2>Загрузить дневник</h2><p>Сначала покажем результат проверки. Одинаковые записи пропустим, для отличающихся предложим выбрать вариант.</p><label class="field">Файл дневника (.json)<input id="transfer-file" type="file" accept=".json,application/json"></label><p class="hint">До 20 МБ и 10 000 записей. PDF и Word предназначены для чтения, а не переноса.</p></div>
+      </div>
+      <p id="transfer-status" class="status" role="status" aria-live="polite"></p>
+      <div id="transfer-preview" class="entry-card" hidden>
+        <h2>Проверка перед загрузкой</h2><p id="transfer-summary"></p>
+        <label id="transfer-foreign" class="check-field" hidden><input type="checkbox" id="transfer-own"> Подтверждаю: файл относится ко мне. У него другой идентификатор дневника.</label>
+        <div id="transfer-conflicts"></div>
+        <p class="footnote">Выбирается вся запись за дату. Автоматическая копия текущего дневника будет создана перед изменениями.</p>
+        <div class="export-actions"><button type="button" class="button primary" id="transfer-apply" disabled>Загрузить выбранные записи</button><button type="button" class="button" id="transfer-cancel">Отмена</button></div>
+      </div>
+      <div id="transfer-recovery" class="entry-card" hidden>
+        <h2>Копия перед последним импортом</h2><p id="transfer-recovery-note"></p>
+        <div class="export-actions"><button type="button" class="button" id="transfer-backup">Скачать резервную копию</button><button type="button" class="button" id="transfer-undo">Отменить последний импорт</button></div>
+      </div>
+    </section>
+  </main>
+  <footer class="page-footer"><span>Дневник ЖКТ</span><span>Без интернета · без регистрации</span></footer>
+</body>
+</html>
