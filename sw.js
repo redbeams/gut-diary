@@ -1,4 +1,4 @@
-const VERSION='e4340279cf38eca3';
+const VERSION='42de11a2c5136c79';
 const ROOT=self.registration.scope;
 const PREFIX='gut-diary-web-'+encodeURIComponent(new URL(ROOT).pathname)+'-';
 const CACHE=PREFIX+VERSION;
