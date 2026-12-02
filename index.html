@@ -7,7 +7,7 @@
   <title>Дневник ЖКТ</title>
   <link rel="icon" href="./icon.ico">
   <link rel="stylesheet" href="./style.css">
-<meta name="theme-color" content="#167d75"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Дневник ЖКТ"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png">  <script type="module" crossorigin src="./assets/index-Blvbbyod.js"></script>
+<meta name="theme-color" content="#167d75"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Дневник ЖКТ"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png">  <script type="module" crossorigin src="./assets/index-D1XcHaKh.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
   <link rel="modulepreload" crossorigin href="./assets/dist-Df2lF_67.js">
   <link rel="modulepreload" crossorigin href="./assets/definitions-DlpntO5o.js">
@@ -27,7 +27,11 @@
       <div class="section-heading"><div><span class="eyebrow">ЕЖЕДНЕВНАЯ ЗАПИСЬ</span><h1>Как прошёл день?</h1><p>Та же простая форма. Одна запись на каждую дату.</p></div><div class="date-navigation"><button type="button" class="icon-button" id="prev-day" aria-label="Предыдущий день">‹</button><label>День наблюдения<input type="date" id="entry-date" required min="1900-01-01" max="2200-12-31"></label><button type="button" class="icon-button" id="next-day" aria-label="Следующий день">›</button><button type="button" class="button subtle" id="today">Сегодня</button></div></div>
       <details class="entry-example"><summary>Пример заполнения</summary><div class="example-content"><p class="example-intro">Вымышленный пример оформления, а не рекомендация по питанию. Достаточно примерного времени и обычных названий блюд.</p><h2>Что ел и пил</h2><div class="example-meals"><p><strong>08:30</strong> — Рисовая каша. Чай.</p><p><strong>14:00</strong> — Картофель и запечённая рыба. Вода.</p><p><strong>19:00</strong> — Овощной суп. Хлеб.</p></div><dl class="example-values"><div><dt>Стул</dt><dd>Нормальный, оформленный</dd></div><div><dt>Боль (0–10)</dt><dd>1</dd></div><div><dt>Бурление и газы</dt><dd>Слабые</dd></div><div><dt>Сон прошлой ночью</dt><dd>Хороший</dd></div></dl><h2>Дополнительно</h2><p>Около 17:00 был небольшой дискомфорт, к вечеру прошёл.</p><p class="example-tip">Укажите свои наблюдения. Галочки отмечайте только тогда, когда соответствующее событие было.</p></div></details>
       <form id="entry-form" class="entry-card">
-        <label class="field full">Что ел и пил <span class="hint">С примерным временем</span><textarea id="food" rows="4" maxlength="20000" placeholder="09:00 — завтрак, 13:00 — обед…"></textarea></label>
+        <fieldset id="meal-editor" class="full"><legend>Что ел и пил</legend>
+          <label id="old-food-label" hidden>Прежняя запись<textarea id="old-food"></textarea></label>
+          <div id="meal-rows"></div>
+          <button class="button" type="button" id="add-meal">+ Добавить приём пищи</button>
+        </fieldset><textarea hidden id="food"></textarea>
         <div class="form-grid">
           <label class="field">Стул<select id="stool"><option value="">Не заполнено</option></select></label>
           <label class="field">Боль (0–10)<select id="pain"><option value="">Не заполнено</option></select></label>
@@ -51,7 +55,7 @@
       <div id="stats-filter" class="filter-bar"></div>
       <div id="export-status" class="status" aria-live="polite"></div>
       <div id="metrics" class="metrics"></div>
-      <details class="analysis-panel"><summary>Простой анализатор закономерностей</summary><div id="analysis" aria-live="polite"></div></details>
+      <section class="analysis-panel"><h2>Основное за период</h2><div id="analysis" aria-live="polite"></div></section>
       <h2>Общий обзор по дням</h2>
       <p class="overview-legend"><span class="exercise-swatch"></span> Оранжевая полоса — нагрузка в этот день. Сон показан по дню начала ночи: ночь с 25 на 26 ноября — на 25 ноября.</p>
       <div id="charts" class="charts"></div>

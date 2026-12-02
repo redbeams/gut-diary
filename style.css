@@ -19,5 +19,16 @@
 @media(max-width:650px){.chart-swipe{display:block}}
 @media(max-width:540px){.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tab{min-height:44px}.icon-button{min-width:44px}.field input,.field select,.field textarea{font-size:16px}.filter-bar label{flex-basis:100%;max-width:none}.filter-bar input[type=date]{min-width:0}.table-wrap{border:0;background:transparent}.table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:100%}.table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.table-wrap tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}.table-wrap td{border:0;padding:7px 0;overflow-wrap:anywhere}.table-wrap td[data-label]::before{content:attr(data-label);display:block;font-size:.8rem;font-weight:600;color:#53656f;margin-bottom:3px}.date-link{min-height:44px;display:inline-flex;align-items:center}.analysis-panel{padding:16px}.transfer-actions>div{min-width:0}.transfer-actions .button{width:100%;white-space:normal}.save-group{width:100%}.save-group .button{width:100%}}
 
+#meal-editor{border:0;padding:0;min-width:0}
+#meal-editor legend{font-weight:600;margin-bottom:12px}
+.meal-row{display:grid;grid-template-columns:minmax(100px,1fr) auto minmax(150px,3fr) auto;gap:12px;align-items:center;margin:0 0 12px}
+.meal-time{display:flex;align-items:center;gap:4px}
+.meal-time input{width:7.5em}
+.time-arrows{display:grid;gap:2px;text-align:center}
+.time-arrows span{font-size:.75rem;color:var(--muted)}
+.time-arrows button{width:32px;height:24px;padding:0;border:1px solid var(--line);border-radius:5px;background:white;color:var(--ink)}
+.time-arrows button:hover{background:#e0eeeb}
+.meal-row .check-field{margin:0}
+@media(max-width:700px){.meal-row{grid-template-columns:1fr;border-bottom:1px solid var(--line);padding-bottom:8px;gap:6px}}
 
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}.web-install{background:#fff8dc;border:1px solid #eadca8;border-radius:12px;padding:14px 18px;margin-bottom:18px;font-size:.9rem;line-height:1.5}.web-install summary{cursor:pointer;font-weight:600}.web-install p{margin-top:8px}.web-file-dialog{border:1px solid #dbe4e8;border-radius:14px;max-width:min(440px,90vw);padding:24px;color:#20343c}.web-file-dialog p{margin:12px 0;overflow-wrap:anywhere}.web-file-dialog button{margin:6px;padding:12px}.web-file-dialog::backdrop{background:#0006}@media(max-width:600px){input,select,textarea{font-size:16px!important}}
